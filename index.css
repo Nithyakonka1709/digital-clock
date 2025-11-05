@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600&display=swap');
+
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: 'Orbitron', sans-serif;
+  overflow: hidden;
+
+  /* Multi-color animated gradient background */
+  background: linear-gradient(135deg, #ff9a9e, #fad0c4, #a18cd1, #fbc2eb, #84fab0);
+  background-size: 400% 400%;
+  animation: gradientMove 12s ease infinite;
+}
+
+/* Center the clock */
+.clock-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Circular frosted-glass clock (BIG) */
+.clock {
+  width: 600px;       /* bigger circle */
+  height: 600px;      /* bigger circle */
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  border: 8px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 50px rgba(0,0,0,0.3);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+  position: relative;
+}
+
+/* Clock time (BIG) */
+#time {
+  font-size: 120px;    /* bigger font for bigger clock */
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: #222;
+  text-shadow: 0 0 5px rgba(0,0,0,0.2);
+}
+
+/* Rain container covering the whole page */
+.rain {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* Blue raindrops */
+.drop {
+  position: absolute;
+  width: 2px;
+  height: 15px;
+  background: rgba(0,123,255,0.9);
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+/* Raindrop falling animation */
+@keyframes fall {
+  0% { transform: translateY(-20px); opacity: 0.8; }
+  100% { transform: translateY(100vh); opacity: 0; }
+}
+
+/* Animated gradient background */
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
